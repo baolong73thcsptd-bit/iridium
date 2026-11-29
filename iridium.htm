@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRIDIUM (Ir - 77) — Chịu Nhiệt Cực Hạn, Chống Ăn Mòn &amp; Ứng Dụng ¹⁹²Ir</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        ir77: {
+                            cobalt: '#38bdf8',
+                            indigo: '#818cf8',
+                            amber: '#f59e0b',
+                            gold: '#fbbf24',
+                        }
+                    },
+                    boxShadow: {
+                        'ir77-extreme': '0 0 28px rgba(56, 189, 248, 0.35), 0 0 56px rgba(129, 140, 248, 0.16)',
+                        'ir77-iso': '0 0 28px rgba(245, 158, 11, 0.34), 0 0 56px rgba(56, 189, 248, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học mờ trên nền slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Thẻ kính mờ chuẩn phòng thí nghiệm hiện đại */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền xanh coban-chàm chịu nhiệt & hổ phách-vàng đồng vị / hóa trị -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-sky-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-indigo-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-sky-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Logo Ir-77 · IRIDIUM -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-400 to-amber-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-ir77-extreme group-hover:scale-105 transition-transform">
+                        77 Ir
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Ir-77 · IRIDIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-sky-300 tracking-widest mt-0.5">
+                            Z = 77 • ~192,22 u • [Xe] 4f¹⁴ 5d⁷ 6s² • ~22,56 g/cm³
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 5 liên kết cuộn mượt -->
+                <div class="hidden md:flex items-center space-x-5 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-sky-300 transition-colors">Tổng quan</a>
+                    <a href="#atom" class="hover:text-indigo-300 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#spectrum" class="hover:text-sky-300 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200 hover:bg-sky-500/25 hover:shadow-ir77-extreme transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-sky-300"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications" class="hover:text-amber-300 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-mono">
+                        Phòng thí nghiệm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ Ô NGUYÊN TỐ TUẦN HOÀN TƯƠNG TÁC Ir - 77 (#overview) -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột nội dung giới thiệu & lưới 6 chỉ số chuẩn của Iridium -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-sky-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span class="text-sky-300">Nguyên tố kim loại chuyển tiếp · Chu kỳ 6, Nhóm 9</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-300">CHỐNG ĂN MÒN CỰC HẠN &amp; ĐỒNG VỊ ¹⁹²Ir</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-300">
+                            Iridium (Ir)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Số hiệu 77 · Chống ăn mòn cực hạn, mật độ ~22,56 g/cm³ &amp; nóng chảy ~2.446 °C
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <strong class="text-white">Iridium</strong> (số hiệu nguyên tử <span class="font-mono text-sky-300 font-semibold">77</span>, khối lượng nguyên tử chuẩn <span class="font-mono text-white font-semibold">~192,22 u</span>, cấu hình electron <span class="font-mono text-sky-300 font-semibold">[Xe] 4f¹⁴ 5d⁷ 6s²</span>) là kim loại chuyển tiếp thuộc <strong class="text-sky-300">Chu kỳ 6, Nhóm 9</strong>, nổi bật với <strong class="text-amber-300">khả năng chống ăn mòn cực hạn</strong> ngay cả ở nhiệt độ cao và môi trường khắc nghiệt, <strong class="text-sky-300">khối lượng riêng cao ~22,56 g/cm³</strong>, <strong class="text-amber-300">điểm nóng chảy rất cao ~2.446 °C</strong>, được ứng dụng trong <strong class="text-white">bugi đánh lửa</strong>, <strong class="text-white">nồi nấu tinh thể chịu nhiệt</strong> và đồng vị phóng xạ <strong class="text-amber-300">iridium-192 (¹⁹²Ir)</strong> trong <strong class="text-sky-300">xạ trị áp sát (brachytherapy) &amp; kiểm tra không phá hủy (NDT)</strong>.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-indigo-300 to-amber-300 text-slate-950 font-bold text-sm sm:text-base shadow-ir77-extreme hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i> Khám Phá Phòng Thí Nghiệm Ir - 77
+                        </a>
+                        <a href="#atom" class="px-6 py-3.5 rounded-xl glass-card border border-indigo-400/40 hover:border-indigo-400 text-indigo-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-indigo-400"></i> Mô Hình Nguyên Tử ¹⁹³Ir
+                        </a>
+                    </div>
+
+                    <!-- Lưới 6 chỉ số chuẩn của Iridium -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4">
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Số hiệu nguyên tử</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-sky-300 mt-1.5">Z = 77</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Chu kỳ 6 · Nhóm 9</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng nguyên tử</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-indigo-300 mt-1.5">~192,22 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Họ kim loại platin</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình electron</div>
+                            <div class="text-[11px] font-mono font-extrabold text-sky-300 mt-1.5">[Xe] 4f¹⁴ 5d⁷ 6s²</div>
+                            <div class="text-[10px] text-sky-200/80 mt-0.5">K:2 L:8 M:18 N:32 O:15 P:2</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 mt-1.5">~22,56 g/cm³</div>
+                            <div class="text-[10px] text-amber-200/80 mt-0.5">Cực kỳ dày đặc (FCC)</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm nóng chảy</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-white mt-1.5">~2.446 °C</div>
+                            <div class="text-[10px] text-sky-300 mt-0.5">Chịu nhiệt cực cao</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị chính</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 mt-1.5">¹⁹³Ir (~62,72%)</div>
+                            <div class="text-[10px] text-indigo-300 mt-0.5">¹⁹¹Ir ~37,28% · ¹⁹²Ir phóng xạ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ ô nguyên tố tuần hoàn tương tác Ir - 77 chuyển đổi 2 chế độ -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="ir77PeriodicTile" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Tính chất cực hạn & Hợp kim chống ăn mòn và Chế độ B: Đồng vị ¹⁹²Ir & Trạng thái oxy hóa Ir³⁺/Ir⁴⁺"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-sky-400/65 shadow-ir77-extreme transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="tileZ77" class="font-mono text-4xl font-extrabold text-sky-300 transition-colors">77</span>
+                            <div class="text-right">
+                                <span id="tileBadge77" class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-[11px] border border-sky-400/40 transition-all">
+                                    Chế độ A: Cực hạn &amp; Chống ăn mòn
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 32, 15, 2 • CK 6 N 9</div>
+                            </div>
+                        </div>
+
+                        <div class="my-6 text-center">
+                            <div id="tileSymbol77" class="text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-indigo-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500">
+                                Ir
+                            </div>
+                            <div class="text-xl font-bold tracking-widest text-white uppercase mt-2">
+                                Iridium
+                            </div>
+                            <div id="tileSub77" class="text-xs font-mono text-sky-300 mt-1.5">
+                                ~22,56 g/cm³ • Nóng chảy ~2.446 °C • Hợp kim Ir–Pt / Ir–W
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Khối lượng nguyên tử</span>
+                                <span class="text-white font-bold text-sm">~192,22 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Trọng tâm chế độ</span>
+                                <span id="tileMeta77" class="text-sky-300 font-bold text-sm">Chống ăn mòn &amp; 2.446 °C</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-sky-400"></i> Nhấp thẻ để đổi Chế độ A (Tính chất cực hạn) / Chế độ B (¹⁹²Ir &amp; Ir³⁺/Ir⁴⁺)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ ¹⁹³Ir TƯƠNG TÁC (#atom) -->
+        <section id="atom" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-400 to-amber-400 shadow-ir77-extreme"></span>
+                        Mô Hình Nguyên Tử Iridium-193 (¹⁹³Ir) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị chính <span class="text-sky-300 font-mono">¹⁹³Ir (~62,72%)</span> gồm <span class="text-sky-400 font-mono">77 proton</span> và <span class="text-slate-200 font-mono">116 neutron</span> dao động nhiệt nhẹ tại tâm, bao quanh bởi <span class="text-amber-300 font-mono">77 electron</span> trên 6 lớp vỏ (<span class="font-mono text-white">K:2, L:8, M:18, N:32, O:15, P:2</span>), làm nổi bật electron hóa trị <span class="font-mono text-sky-300">5d⁷</span> và <span class="font-mono text-amber-300">6s²</span> nằm ngoài phân lớp <span class="font-mono text-indigo-300">4f¹⁴</span> đã lấp đầy.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass-card px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Proton (77)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (116)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_8px_#fbbf24]"></span> Hóa trị 5d⁷ &amp; 6s²</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass-card border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Ir-193 -->
+                <div class="lg:col-span-7 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[430px] sm:min-h-[520px]" id="ir77-atom-wrapper">
+                    <canvas id="ir77AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5 max-w-[92%]">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-sky-300">¹⁹³Ir (77p + 116n) • ~62,72%</span></div>
+                        <div id="ir77ValenceHud" class="text-amber-300">HÓA TRỊ 5d⁷ &amp; 6s² (NGOÀI 4f¹⁴) • XUNG HÓA TRỊ / PHOTON / PHÂN RÃ: BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bộ kiểm tra 6 lớp vỏ (K → P) -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i> Điều Khiển Nguyên Tử ¹⁹³Ir
+                            </h3>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="ir77PulseBtn" title="Kích hoạt xung hóa trị / photon / phân rã"
+                                    class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-mono text-xs font-bold hover:bg-amber-500/30 transition-all flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+                                    <span>Xung photon / phân rã</span>
+                                </button>
+                                <button type="button" id="ir77PlayPauseBtn"
+                                    class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold hover:bg-sky-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                    <i id="ir77PlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                    <span id="ir77PlayPauseText">Tạm dừng</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label for="ir77SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="ir77SpeedValue" class="font-mono text-sky-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="ir77SpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
+                        </div>
+
+                        <!-- Bật/tắt Đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="toggleIr77OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-sky-400 transition-colors duration-200">
+                                <span id="toggleIr77OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt Nhấn mạnh hóa trị 5d⁷ & 6s² / xung năng lượng -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hóa trị 5d⁷ &amp; 6s² / Xung năng lượng</div>
+                                <div class="text-[11px] text-slate-400">Làm nổi bật 5d⁷ &amp; 6s² ngoài 4f¹⁴</div>
+                            </div>
+                            <button type="button" id="toggleIr77ValenceBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-400 transition-colors duration-200">
+                                <span id="toggleIr77ValenceKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi phép chiếu 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Phép chiếu 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Chuyển đổi quỹ đạo phẳng hoặc 3D</div>
+                            </div>
+                            <button type="button" id="toggleIr773DBtn"
+                                class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold hover:bg-indigo-500/30 transition-all cursor-pointer">
+                                Phép chiếu: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bộ kiểm tra 6 lớp vỏ (K → P) tương tác khi nhấp -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Kiểm tra 6 lớp vỏ (nhấp để chọn)</span>
+                            <span class="text-amber-300 font-bold">4f¹⁴ 5d⁷ 6s² • 77 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center font-mono">
+                            <button type="button" data-ir-shell="K"
+                                class="ir-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </button>
+                            <button type="button" data-ir-shell="L"
+                                class="ir-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </button>
+                            <button type="button" data-ir-shell="M"
+                                class="ir-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </button>
+                            <button type="button" data-ir-shell="N"
+                                class="ir-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-indigo-300">N (4f¹⁴)</div>
+                                <div class="text-xs font-bold text-indigo-200">32</div>
+                            </button>
+                            <button type="button" data-ir-shell="O"
+                                class="ir-shell-btn p-1.5 rounded-lg bg-sky-950/85 border-2 border-sky-400 transition-all cursor-pointer">
+                                <div class="text-[9px] text-sky-300">O (5d⁷)</div>
+                                <div class="text-xs font-bold text-sky-200">15</div>
+                            </button>
+                            <button type="button" data-ir-shell="P"
+                                class="ir-shell-btn p-1.5 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-amber-300">P (6s²)</div>
+                                <div class="text-xs font-bold text-amber-200">2</div>
+                            </button>
+                        </div>
+                        <div id="ir77ShellInspector" class="text-[11px] text-slate-300 font-sans pt-1 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800/80">
+                            <strong class="text-sky-300 font-mono">Lớp O (n=5 • 15 e⁻ — 5s² 5p⁶ 5d⁷):</strong> Chứa 7 electron <span class="font-mono text-sky-300">5d⁷</span> cùng cặp <span class="font-mono text-amber-300">6s²</span> ở lớp ngoài cùng, tạo liên kết kim loại rất mạnh và hỗ trợ các trạng thái oxy hóa <span class="font-mono text-indigo-300">Ir³⁺ (d⁶)</span> và <span class="font-mono text-amber-300">Ir⁴⁺ (d⁵)</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ PHÁT HIỆN (1803–1804 TENNANT & RANH GIỚI K–Pg), TRẠNG THÁI OXY HÓA & BIỂU ĐỒ PHỔ 200–800 nm (#spectrum) -->
+        <section id="spectrum" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện: Smithson Tennant 1803–1804, nguồn gốc tên "Iris" & dị thường K–Pg -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-sky-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Lịch Sử Phát Hiện (1803–1804), Tên "Iris" &amp; Dị Thường K–Pg</h2>
+                                <p class="text-xs font-mono text-slate-400">Smithson Tennant (1803–1804) • Cặn nước cường thủy • Ranh giới K–Pg</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-sky-300">1803–1804</strong>, nhà hóa học người Anh <strong class="text-white">Smithson Tennant</strong> phân tích phần <strong class="text-amber-300">cặn không tan trong nước cường thủy</strong> khi xử lý quặng bạch kim thô và phát hiện ra nguyên tố mới. Ông đặt tên là <strong class="text-sky-300">iridium</strong> theo nữ thần cầu vồng Hy Lạp <strong class="text-amber-300">Iris</strong> vì các muối của nguyên tố này tạo nên nhiều màu sắc rực rỡ.
+                            </p>
+                            <p>
+                                Trong địa chất học, lớp đất sét tại <strong class="text-indigo-300">ranh giới K–Pg</strong> (khoảng 66 triệu năm trước) có hàm lượng iridium cao bất thường so với vỏ Trái Đất — <strong class="text-white">dị thường iridium K–Pg</strong> là bằng chứng then chốt gắn liền với tác động của tiểu hành tinh lớn và sự kiện tuyệt chủng hàng loạt cuối kỷ Phấn Trắng.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-sky-950/35 border border-sky-400/25 text-xs text-sky-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-sky-300 flex-shrink-0"></i>
+                        <span><strong>Smithson Tennant (1803–1804):</strong> Phát hiện từ cặn nước cường thủy; tên từ <em>Iris</em> ("cầu vồng") do muối nhiều màu; dị thường K–Pg giàu Ir.</span>
+                    </div>
+                </div>
+
+                <!-- Bảng thông số tính chất & đồng vị chuẩn -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-indigo-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Thông Số Tính Chất &amp; Đồng Vị</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại chuyển tiếp · Chu kỳ 6, Nhóm 9 • Cấu trúc FCC</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số hiệu &amp; Khối lượng nguyên tử</span>
+                                <span class="font-mono font-bold text-sky-300">Z = 77 • ~192,22 u</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-indigo-300">[Xe] 4f¹⁴ 5d⁷ 6s² (2,8,18,32,15,2)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng • Nóng chảy</span>
+                                <span class="font-mono font-bold text-amber-300">~22,56 g/cm³ • ~2.446 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Đồng vị bền tự nhiên</span>
+                                <span class="font-mono font-bold text-white">¹⁹³Ir (~62,72%) • ¹⁹¹Ir (~37,28%)</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái oxy hóa chính</span>
+                                <span class="font-semibold text-slate-200 text-right">Ir⁰ ([Xe] 4f¹⁴ 5d⁷ 6s²), Ir³⁺ (5d⁶), Ir⁴⁺ (5d⁵)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Chu kỳ 6 · Nhóm 9 • FCC</span>
+                        <span class="text-sky-300">Phổ UV–Vis–NIR: 200 – 800 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 thẻ trạng thái oxy hóa (Ir⁰, Ir³⁺, Ir⁴⁺) & Biểu đồ phổ UV–Vis–NIR tương tác 200–800 nm -->
+            <div class="rounded-3xl glass-card border border-sky-500/30 p-6 sm:p-8 shadow-ir77-extreme space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Trạng thái oxy hóa • Biểu đồ phổ UV–Vis–NIR tương tác (200–800 nm)</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Ir⁰ ([Xe] 4f¹⁴ 5d⁷ 6s²), Ir³⁺ (5d⁶) &amp; Ir⁴⁺ (5d⁵)
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnIrTab0"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 transition-all cursor-pointer">
+                            Ir⁰ ([Xe] 4f¹⁴ 5d⁷ 6s²)
+                        </button>
+                        <button type="button" id="btnIrTab3"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            Ir³⁺ (5d⁶)
+                        </button>
+                        <button type="button" id="btnIrTab4"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Ir⁴⁺ (5d⁵)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 thẻ trạng thái oxy hóa -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div id="irCard0" class="p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400 transition-all space-y-1.5 cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-sky-300 font-bold">Ir⁰ ([Xe] 4f¹⁴ 5d⁷ 6s²)</span>
+                            <span class="text-slate-400">~22,56 g/cm³</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Kim Loại Trắng Xanh Lam-Bạc Chịu Nhiệt</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Phản xạ kim loại tăng dần từ khả kiến sang cận hồng ngoại; nóng chảy ~2.446 °C và chống ăn mòn cực tốt.
+                        </p>
+                    </div>
+
+                    <div id="irCard3" class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-indigo-400/50 transition-all space-y-1.5 cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-indigo-300 font-bold">Ir³⁺ (5d⁶)</span>
+                            <span class="text-slate-400">Hóa trị +3</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Phức Bát Diện &amp; Vật Liệu Phát Quang</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cấu hình <span class="font-mono text-indigo-300">5d⁶</span> trường mạnh bền vững; hấp thụ chuyển dịch điện tích vùng UV–lam và nổi bật trong phức quang điện tử/OLED.
+                        </p>
+                    </div>
+
+                    <div id="irCard4" class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/50 transition-all space-y-1.5 cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-amber-300 font-bold">Ir⁴⁺ (5d⁵)</span>
+                            <span class="text-slate-400">Hóa trị +4</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Oxit IrO₂ &amp; Xúc Tác Tách Nước</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cấu hình <span class="font-mono text-amber-300">5d⁵</span> trong <span class="font-mono text-amber-300">IrO₂</span> hấp thụ rộng qua dải khả kiến và là xúc tác điện hóa quan trọng cho phản ứng thoát oxi (OER).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả chi tiết trạng thái đang chọn -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="irStateSwatch" class="w-6 h-6 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="irStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold">
+                                Ir⁰ ([Xe] 4f¹⁴ 5d⁷ 6s²) • ~22,56 g/cm³
+                            </span>
+                        </div>
+
+                        <h4 id="irStateTitle" class="text-xl font-bold text-white">
+                            Kim Loại Iridium Ir⁰ — Phản Xạ Cao Khả Kiến &amp; Cận Hồng Ngoại
+                        </h4>
+
+                        <p id="irStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Ở trạng thái kim loại (<strong class="text-sky-300">Ir⁰</strong>), hệ số phản xạ tương đối tăng dần từ dải tử ngoại – khả kiến sang vùng cận hồng ngoại (NIR), phản ánh mật độ electron dẫn lớn và độ bền nhiệt tới <strong class="font-mono text-amber-300">~2.446 °C</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc trưng quang phổ &amp; chuyển tiếp:</div>
+                            <div id="irStateHighlight" class="text-sky-300 font-bold text-sm">Phản xạ kim loại cao vùng khả kiến – NIR • Bền ăn mòn</div>
+                            <div id="irStateNote" class="text-slate-400 font-sans pt-1">
+                                Bề mặt Ir⁰ giữ ổn định ánh kim sáng và khả năng chống ăn mòn vượt trội.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ phổ UV–Vis–NIR tương tác 200–800 nm hỗ trợ di chuột -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ PHỔ UV–Vis–NIR TƯƠNG TÁC (200 – 800 nm)</div>
+                                <div id="irSpecHoverReadout" class="text-[11px] font-mono text-sky-300 mt-0.5">
+                                    Di chuột qua biểu đồ (200–800 nm) để xem bước sóng, vùng phổ, cường độ/hệ số phản xạ &amp; giải thích
+                                </div>
+                            </div>
+                            <span id="irSpecModeTag" class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-200 font-mono text-[11px] self-start sm:self-auto">
+                                Phổ UV–Vis–NIR Ir⁰ (200–800 nm)
+                            </span>
+                        </div>
+                        <canvas id="irSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="irCurveLegend" class="text-sky-300 font-bold">● Đường liền: Hệ số phản xạ / đáp ứng tương đối của Ir⁰</span>
+                            <span class="text-amber-300">● Di chuột qua vùng UV (200–380 nm), Khả kiến (380–750 nm) &amp; NIR (750–800 nm)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM HAI CHẾ ĐỘ (#lab) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-sky-950/30 glass-card border border-sky-500/35 p-6 sm:p-10 shadow-ir77-extreme">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/90 border border-sky-400/40 text-sky-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM ẢO IRIDIUM (Ir - 77)
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            Chịu Nhiệt &amp; Chống Ăn Mòn (25 – 2.500 °C) | ¹⁹²Ir &amp; Ứng Dụng Công Nghiệp / Y Tế
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-sky-300">Chế độ 1: Chịu nhiệt &amp; Chống ăn mòn (25 – 2.500 °C)</strong> (chọn môi trường Không khí / Axit &amp; Biển / Plasma &amp; Nóng chảy để xem biên an toàn nhiệt, tốc độ oxy hóa/ăn mòn và biểu đồ trực quan) và <strong class="text-amber-300">Chế độ 2: ¹⁹²Ir &amp; Ứng dụng công nghiệp / y tế</strong> (điều chỉnh khoảng cách nguồn / che chắn / hồ sơ ứng dụng như NDT mối hàn, Xạ trị áp sát ¹⁹²Ir hoặc Bugi/Điện cực Ir).
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnIrLabMode1"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 shadow-ir77-extreme transition-all cursor-pointer">
+                            Chế độ 1: Chịu nhiệt &amp; Chống ăn mòn
+                        </button>
+                        <button type="button" id="btnIrLabMode2"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ 2: ¹⁹²Ir &amp; Ứng dụng CN / Y tế
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & chỉ số trực tiếp -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ 1: Chịu nhiệt & Chống ăn mòn (25 – 2.500 °C) -->
+                        <div id="irThermalLabPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-sky-500/30 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="irTempSlider" class="text-sm font-semibold text-white">Nhiệt độ khảo sát (25 – 2.500 °C):</label>
+                                    <span id="irTempValue" class="text-xl font-mono font-extrabold text-amber-300">1.350 °C</span>
+                                </div>
+                                <input type="range" id="irTempSlider" min="25" max="2500" step="25" value="1350"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-amber-400 to-rose-500 accent-white">
+                            </div>
+
+                            <div>
+                                <label for="irEnvSelect" class="block text-sm font-semibold text-white mb-1.5">Môi trường làm việc:</label>
+                                <select id="irEnvSelect"
+                                    class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-sky-400">
+                                    <option value="air">Không khí (Khí quyển oxy hóa nhiệt độ cao)</option>
+                                    <option value="acid_marine">Axit &amp; Biển (Môi trường ăn mòn hóa học &amp; muối)</option>
+                                    <option value="plasma_melt">Plasma &amp; Nóng chảy (Vùng nhiệt cực hạn ~2.446 °C)</option>
+                                </select>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Biên an toàn nhiệt (~2.446 °C):</span>
+                                    <span id="irThermalMarginReadout" class="text-sky-300 font-bold">+1.096 °C dưới điểm nóng chảy</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Tốc độ oxy hóa / ăn mòn:</span>
+                                    <span id="irCorrosionRateReadout" class="text-emerald-300 font-bold">Rất thấp (~0,04 mm/năm tương đương)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ 2: ¹⁹²Ir & Ứng dụng công nghiệp / y tế -->
+                        <div id="irAppLabPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-amber-500/35 space-y-4">
+                            <div>
+                                <label for="irProfileSelect" class="block text-sm font-semibold text-white mb-1.5">Hồ sơ ứng dụng / đồng vị:</label>
+                                <select id="irProfileSelect"
+                                    class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-amber-400">
+                                    <option value="ndt">NDT mối hàn (Chụp ảnh bức xạ gamma ¹⁹²Ir)</option>
+                                    <option value="brachy">Xạ trị áp sát ¹⁹²Ir (Brachytherapy y tế)</option>
+                                    <option value="spark">Bugi / Điện cực Ir (Đánh lửa &amp; chịu xói mòn tia lửa)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="irDistSlider" class="text-sm font-semibold text-white">Khoảng cách / Thông số vận hành (10 – 100):</label>
+                                    <span id="irDistValue" class="text-xl font-mono font-extrabold text-amber-300">50</span>
+                                </div>
+                                <input type="range" id="irDistSlider" min="10" max="100" step="5" value="50"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="irShieldSlider" class="text-sm font-semibold text-white">Che chắn / Độ bền chịu tải (0 – 100%):</label>
+                                    <span id="irShieldValue" class="text-lg font-mono font-extrabold text-sky-300">60%</span>
+                                </div>
+                                <input type="range" id="irShieldSlider" min="0" max="100" step="5" value="60"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-indigo-400 to-amber-300 accent-white">
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Phân rã / Liều / Độ bền mài mòn:</span>
+                                    <span id="irMetricPrimaryReadout" class="text-amber-300 font-bold">Suy giảm theo bình phương khoảng cách &amp; che chắn</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Chỉ số hiệu dụng &amp; an toàn:</span>
+                                    <span id="irMetricSecondaryReadout" class="text-emerald-300 font-bold">Trong ngưỡng kiểm soát an toàn</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú tóm tắt chế độ -->
+                        <div id="ir77LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-sky-300">Chịu nhiệt &amp; chống ăn mòn:</strong> Iridium duy trì độ bền cơ học và khả năng chống ăn mòn vượt trội ở nhiệt độ cao; chỉ tiến gần ngưỡng nóng chảy khi vượt ~2.446 °C hoặc tiếp xúc plasma năng lượng rất cao.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng & biểu đồ trực tiếp -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="ir77-lab-canvas-wrapper">
+                            <canvas id="ir77LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="ir77LabLeftTag" class="text-sky-300">CHẾ ĐỘ 1: CHỊU NHIỆT &amp; CHỐNG ĂN MÒN (25–2.500 °C)</span>
+                                <span id="ir77LabRightTag" class="text-amber-300">BIÊN NHIỆT ~2.446 °C &amp; TỐC ĐỘ ĂN MÒN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 4 THẺ ỨNG DỤNG THỰC TIỄN & BÀI TRẮC NGHIỆM 3 CÂU HỎI (#applications) -->
+        <section id="applications" class="scroll-mt-20 space-y-16">
+            <!-- 4 thẻ ứng dụng -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-400 to-amber-400 shadow-ir77-extreme"></span>
+                        4 Ứng Dụng Thực Tiễn Của Iridium (Ir - 77)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Từ đánh lửa động cơ hiệu năng cao và nấu tinh thể chịu nhiệt đến đồng vị phóng xạ ¹⁹²Ir trong y tế/công nghiệp và xúc tác điện phân.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">1. Bugi Đánh Lửa &amp; Điện Cực Hiệu Năng Cao</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đầu điện cực hợp kim iridium chịu xói mòn tia lửa điện và nhiệt độ buồng đốt cao, giúp kéo dài tuổi thọ và duy trì tia lửa ổn định.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">2. Nồi Nấu Tinh Thể &amp; Hợp Kim Chịu Nhiệt</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nồi nấu iridium bền ở nhiệt độ trên <strong class="font-mono text-amber-300">2.000 °C</strong> (nóng chảy ~2.446 °C) dùng để kéo tinh thể oxit quang học và laser chất lượng cao.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="radio" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">3. Đồng Vị ¹⁹²Ir Trong NDT &amp; Xạ Trị Áp Sát</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nguồn gamma <span class="font-mono text-amber-300">¹⁹²Ir</span> hỗ trợ kiểm tra mối hàn công nghiệp không phá hủy (<strong class="text-sky-300">NDT</strong>) và xạ trị áp sát (<strong class="text-indigo-300">brachytherapy</strong>) dưới kiểm soát an toàn bức xạ nghiêm ngặt.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="droplets" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">4. Xúc Tác Điện Phân &amp; Quang Điện Tử</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Oxit <span class="font-mono text-amber-300">IrO₂</span> xúc tác phản ứng tách nước tạo hydro xanh, còn phức iridium hỗ trợ các thiết bị quang điện tử và phát quang hiệu suất cao.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi có tính điểm, phản hồi ngay & giải thích -->
+            <div class="rounded-3xl glass-card border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Đánh giá kiến thức</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Bài Trắc Nghiệm 3 Câu Hỏi Về Iridium (Ir - 77)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="ir77QuizScore" class="text-sky-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetIr77QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ir77QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC NGẮN GỌN BẰNG TIẾNG VIỆT -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-sky-400 to-amber-400 animate-pulse"></span>
+                <span>Ir-77 · IRIDIUM (¹⁹³Ir ~62,72%) • CHỊU NHIỆT ~2.446 °C &amp; CHỐNG ĂN MÒN</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Z = 77 • ~192,22 u • [Xe] 4f¹⁴ 5d⁷ 6s² • ~22,56 g/cm³ • Chu kỳ 6, Nhóm 9
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ Ô NGUYÊN TỐ TUẦN HOÀN TƯƠNG TÁC Ir - 77
+            // Chế độ A: Tính chất cực hạn & Hợp kim chống ăn mòn
+            // Chế độ B: Đồng vị ¹⁹²Ir & Trạng thái oxy hóa Ir³⁺/Ir⁴⁺
+            // =========================================================================
+            const ir77PeriodicTile = document.getElementById('ir77PeriodicTile');
+            const tileZ77 = document.getElementById('tileZ77');
+            const tileBadge77 = document.getElementById('tileBadge77');
+            const tileSymbol77 = document.getElementById('tileSymbol77');
+            const tileSub77 = document.getElementById('tileSub77');
+            const tileMeta77 = document.getElementById('tileMeta77');
+            let isModeA77 = true;
+
+            function toggleIr77TileMode() {
+                isModeA77 = !isModeA77;
+                if (isModeA77) {
+                    ir77PeriodicTile.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-sky-400/65 shadow-ir77-extreme transition-all duration-500 hover:scale-[1.02]';
+                    tileZ77.className = 'font-mono text-4xl font-extrabold text-sky-300 transition-colors';
+                    tileBadge77.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-[11px] border border-sky-400/40 transition-all';
+                    tileBadge77.textContent = 'Chế độ A: Cực hạn & Chống ăn mòn';
+                    tileSymbol77.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-indigo-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500';
+                    tileSub77.className = 'text-xs font-mono text-sky-300 mt-1.5';
+                    tileSub77.textContent = '~22,56 g/cm³ • Nóng chảy ~2.446 °C • Hợp kim Ir–Pt / Ir–W';
+                    tileMeta77.className = 'text-sky-300 font-bold text-sm';
+                    tileMeta77.textContent = 'Chống ăn mòn & 2.446 °C';
+                } else {
+                    ir77PeriodicTile.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-amber-400/65 shadow-ir77-iso transition-all duration-500 hover:scale-[1.02]';
+                    tileZ77.className = 'font-mono text-4xl font-extrabold text-amber-300 transition-colors';
+                    tileBadge77.className = 'inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono text-[11px] border border-amber-400/40 transition-all';
+                    tileBadge77.textContent = 'Chế độ B: ¹⁹²Ir & Ir³⁺/Ir⁴⁺';
+                    tileSymbol77.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-200 to-sky-300 drop-shadow-[0_0_20px_rgba(245,158,11,0.65)] transition-all duration-500';
+                    tileSub77.className = 'text-xs font-mono text-amber-300 mt-1.5';
+                    tileSub77.textContent = 'Đồng vị ¹⁹²Ir (NDT & Xạ trị) • Ir³⁺ (5d⁶) / Ir⁴⁺ (5d⁵)';
+                    tileMeta77.className = 'text-amber-300 font-bold text-sm';
+                    tileMeta77.textContent = '¹⁹²Ir • Ir³⁺ / Ir⁴⁺';
+                }
+            }
+
+            ir77PeriodicTile.addEventListener('click', toggleIr77TileMode);
+            ir77PeriodicTile.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleIr77TileMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ¹⁹³Ir TƯƠNG TÁC (77p + 116n, 6 LỚP VỎ K:2, L:8, M:18, N:32, O:15, P:2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('ir77AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('ir77-atom-wrapper');
+
+            const ir77PulseBtn = document.getElementById('ir77PulseBtn');
+            const ir77PlayPauseBtn = document.getElementById('ir77PlayPauseBtn');
+            const ir77PlayPauseIcon = document.getElementById('ir77PlayPauseIcon');
+            const ir77PlayPauseText = document.getElementById('ir77PlayPauseText');
+            const ir77SpeedSlider = document.getElementById('ir77SpeedSlider');
+            const ir77SpeedValue = document.getElementById('ir77SpeedValue');
+            const toggleIr77OrbitsBtn = document.getElementById('toggleIr77OrbitsBtn');
+            const toggleIr77OrbitsKnob = document.getElementById('toggleIr77OrbitsKnob');
+            const toggleIr77ValenceBtn = document.getElementById('toggleIr77ValenceBtn');
+            const toggleIr77ValenceKnob = document.getElementById('toggleIr77ValenceKnob');
+            const toggleIr773DBtn = document.getElementById('toggleIr773DBtn');
+            const ir77ValenceHud = document.getElementById('ir77ValenceHud');
+            const ir77ShellInspector = document.getElementById('ir77ShellInspector');
+
+            let ir77AtomPlaying = true;
+            let ir77Speed = 1.0;
+            let showIr77Orbits = true;
+            let showIr77ValencePulse = true;
+            let ir77Is3D = true;
+            let lastIr77AtomTs = 0;
+            let ir77SimTime = 0;
+            let activeIrShell = 'O';
+
+            // 6 lớp vỏ của Iridium (Z = 77): K:2, L:8, M:18, N:32 (4f14), O:15 (5d7), P:2 (6s2) => 77 electron
+            const ir77Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.50, tiltY: 0.44, angle: 0.24 },
+                { name: 'L', count: 8,  radiusRatio: 0.30, speed: 2.00, tiltY: 0.44, angle: -0.28 },
+                { name: 'M', count: 18, radiusRatio: 0.45, speed: 1.60, tiltY: 0.44, angle: 0.40 },
+                { name: 'N', count: 32, radiusRatio: 0.61, speed: 1.25, tiltY: 0.44, angle: -0.20 },
+                { name: 'O', count: 15, radiusRatio: 0.77, speed: 0.98, tiltY: 0.44, angle: 0.34 },
+                { name: 'P', count: 2,  radiusRatio: 0.91, speed: 0.78, tiltY: 0.44, angle: -0.14 }
+            ];
+
+            const irShellInfoMap = {
+                K: '<strong class="text-sky-300 font-mono">Lớp K (n=1 • 2 e⁻ — 1s²):</strong> Lớp vỏ sát hạt nhân ¹⁹³Ir (+77 proton) bão hòa đủ 2 electron.',
+                L: '<strong class="text-sky-300 font-mono">Lớp L (n=2 • 8 e⁻ — 2s² 2p⁶):</strong> Lớp vỏ bên trong bão hòa hoàn toàn 8 electron.',
+                M: '<strong class="text-sky-300 font-mono">Lớp M (n=3 • 18 e⁻ — 3s² 3p⁶ 3d¹⁰):</strong> Lớp vỏ đầy đủ 18 electron.',
+                N: '<strong class="text-indigo-300 font-mono">Lớp N (n=4 • 32 e⁻ — Phân lớp 4f¹⁴ bão hòa):</strong> Phân lớp 4f đầy 14 electron tạo hiệu ứng co lantanid, góp phần đưa khối lượng riêng của Iridium lên <span class="font-mono text-sky-300">~22,56 g/cm³</span>.',
+                O: '<strong class="text-sky-300 font-mono">Lớp O (n=5 • 15 e⁻ — 5s² 5p⁶ 5d⁷):</strong> Chứa 7 electron <span class="font-mono text-sky-300">5d⁷</span> cùng cặp <span class="font-mono text-amber-300">6s²</span> ở lớp ngoài cùng, tạo liên kết kim loại rất mạnh và hỗ trợ các trạng thái oxy hóa <span class="font-mono text-indigo-300">Ir³⁺ (d⁶)</span> và <span class="font-mono text-amber-300">Ir⁴⁺ (d⁵)</span>.',
+                P: '<strong class="text-amber-300 font-mono">Lớp P (n=6 • 2 e⁻ — 6s² hóa trị):</strong> Cặp electron lớp ngoài cùng tham gia liên kết kim loại và phản ứng oxy hóa khử.'
+            };
+
+            function syncIrShellButtons() {
+                document.querySelectorAll('.ir-shell-btn').forEach(btn => {
+                    const k = btn.getAttribute('data-ir-shell');
+                    const sel = k === activeIrShell;
+                    if (k === 'N') {
+                        btn.className = sel
+                            ? 'ir-shell-btn p-1.5 rounded-lg bg-indigo-950/90 border-2 border-indigo-300 transition-all cursor-pointer'
+                            : 'ir-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer';
+                    } else if (k === 'O') {
+                        btn.className = sel
+                            ? 'ir-shell-btn p-1.5 rounded-lg bg-sky-950/90 border-2 border-sky-300 transition-all cursor-pointer'
+                            : 'ir-shell-btn p-1.5 rounded-lg bg-sky-950/85 border border-sky-400/60 hover:border-sky-300 transition-all cursor-pointer';
+                    } else if (k === 'P') {
+                        btn.className = sel
+                            ? 'ir-shell-btn p-1.5 rounded-lg bg-amber-950/90 border-2 border-amber-300 transition-all cursor-pointer'
+                            : 'ir-shell-btn p-1.5 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer';
+                    } else {
+                        btn.className = sel
+                            ? 'ir-shell-btn p-1.5 rounded-lg bg-slate-800 border-2 border-sky-400 transition-all cursor-pointer'
+                            : 'ir-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.ir-shell-btn').forEach(btn => {
+                const k = btn.getAttribute('data-ir-shell');
+                btn.addEventListener('click', () => {
+                    activeIrShell = k;
+                    syncIrShellButtons();
+                    if (irShellInfoMap[k]) {
+                        ir77ShellInspector.innerHTML = irShellInfoMap[k];
+                    }
+                });
+            });
+
+            // Hạt nhân Ir-193: 77 proton + 116 neutron = 193 nucleon
+            const ir77Nucleons = [];
+            const totalIr77Nucleons = 193;
+            for (let i = 0; i < totalIr77Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalIr77Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalIr77Nucleons);
+                ir77Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 77,
+                    phase: i * 0.61
+                });
+            }
+            for (let i = ir77Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 77 + 23) % (i + 1);
+                const tmp = ir77Nucleons[i].isProton;
+                ir77Nucleons[i].isProton = ir77Nucleons[j].isProton;
+                ir77Nucleons[j].isProton = tmp;
+            }
+
+            const ir77Pulses = [];
+
+            function triggerValencePhotonDecayPulse(count = 16) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+                for (let k = 0; k < count; k++) {
+                    const ang = (k / count) * Math.PI * 2 + Math.random() * 0.25;
+                    ir77Pulses.push({
+                        x: cx + Math.cos(ang) * maxR * 0.85,
+                        y: cy + Math.sin(ang) * maxR * 0.85 * (ir77Is3D ? 0.44 : 1),
+                        vx: Math.cos(ang) * 160,
+                        vy: Math.sin(ang) * 160,
+                        angle: ang,
+                        life: 1.0,
+                        phase: k * 0.4,
+                        isAmber: k % 2 === 0
+                    });
+                }
+            }
+
+            ir77PulseBtn.addEventListener('click', () => triggerValencePhotonDecayPulse(16));
+
+            function resizeIr77AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeIr77AtomCanvas);
+            resizeIr77AtomCanvas();
+
+            ir77PlayPauseBtn.addEventListener('click', () => {
+                ir77AtomPlaying = !ir77AtomPlaying;
+                ir77PlayPauseIcon.setAttribute('data-lucide', ir77AtomPlaying ? 'pause' : 'play');
+                ir77PlayPauseText.textContent = ir77AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            ir77SpeedSlider.addEventListener('input', (e) => {
+                ir77Speed = parseFloat(e.target.value);
+                ir77SpeedValue.textContent = ir77Speed.toFixed(1) + 'x';
+            });
+
+            toggleIr77OrbitsBtn.addEventListener('click', () => {
+                showIr77Orbits = !showIr77Orbits;
+                toggleIr77OrbitsBtn.setAttribute('aria-pressed', showIr77Orbits);
+                toggleIr77OrbitsBtn.classList.toggle('bg-sky-400', showIr77Orbits);
+                toggleIr77OrbitsBtn.classList.toggle('bg-slate-700', !showIr77Orbits);
+                toggleIr77OrbitsKnob.classList.toggle('translate-x-5', showIr77Orbits);
+                toggleIr77OrbitsKnob.classList.toggle('translate-x-0', !showIr77Orbits);
+            });
+
+            toggleIr77ValenceBtn.addEventListener('click', () => {
+                showIr77ValencePulse = !showIr77ValencePulse;
+                toggleIr77ValenceBtn.setAttribute('aria-pressed', showIr77ValencePulse);
+                toggleIr77ValenceBtn.classList.toggle('bg-amber-400', showIr77ValencePulse);
+                toggleIr77ValenceBtn.classList.toggle('bg-slate-700', !showIr77ValencePulse);
+                toggleIr77ValenceKnob.classList.toggle('translate-x-5', showIr77ValencePulse);
+                toggleIr77ValenceKnob.classList.toggle('translate-x-0', !showIr77ValencePulse);
+                ir77ValenceHud.textContent = showIr77ValencePulse
+                    ? 'HÓA TRỊ 5d⁷ & 6s² (NGOÀI 4f¹⁴) • XUNG HÓA TRỊ / PHOTON / PHÂN RÃ: BẬT'
+                    : 'HÓA TRỊ 5d⁷ & 6s² (NGOÀI 4f¹⁴) • XUNG HÓA TRỊ / PHOTON / PHÂN RÃ: TẮT';
+                ir77ValenceHud.className = showIr77ValencePulse ? 'text-amber-300' : 'text-slate-500';
+            });
+
+            toggleIr773DBtn.addEventListener('click', () => {
+                ir77Is3D = !ir77Is3D;
+                toggleIr773DBtn.textContent = ir77Is3D ? 'Phép chiếu: 3D' : 'Phép chiếu: 2D';
+            });
+
+            function renderIr77Atom(timestamp) {
+                if (!lastIr77AtomTs) lastIr77AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastIr77AtomTs) / 1000);
+                lastIr77AtomTs = timestamp;
+                if (ir77AtomPlaying) {
+                    ir77SimTime += dt * ir77Speed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                if (showIr77ValencePulse) {
+                    const pulse = 0.85 + 0.15 * Math.sin(timestamp * 0.0035);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                    aura.addColorStop(0, `rgba(56, 189, 248, ${0.18 * pulse})`);
+                    aura.addColorStop(0.58, `rgba(251, 191, 36, ${0.12 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (ir77AtomPlaying && Math.random() < 0.08 * Math.min(2, ir77Speed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        ir77Pulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.86,
+                            y: cy + Math.sin(ang) * maxR * 0.86 * (ir77Is3D ? 0.44 : 1),
+                            vx: Math.cos(ang) * 140,
+                            vy: Math.sin(ang) * 140,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isAmber: Math.random() > 0.45
+                        });
+                    }
+                }
+
+                for (let i = ir77Pulses.length - 1; i >= 0; i--) {
+                    const p = ir77Pulses[i];
+                    if (ir77AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.95;
+                        p.phase += dt * 22;
+                    }
+                    if (p.life <= 0) {
+                        ir77Pulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isAmber
+                        ? `rgba(251, 191, 36, ${p.life})`
+                        : `rgba(56, 189, 248, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isAmber ? '#fbbf24' : '#38bdf8';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                ir77Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = ir77Is3D ? shell.tiltY : 1.0;
+                    const rot = ir77Is3D ? shell.angle : 0;
+                    const isSelectedShell = shell.name === activeIrShell;
+
+                    if (showIr77Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        if (isSelectedShell) {
+                            aCtx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+                            aCtx.lineWidth = 2.4;
+                        } else if (sIdx === 4 || sIdx === 5) {
+                            aCtx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+                            aCtx.lineWidth = 1.6;
+                        } else if (sIdx === 3) {
+                            aCtx.strokeStyle = 'rgba(129, 140, 248, 0.32)';
+                            aCtx.lineWidth = 1.3;
+                        } else {
+                            aCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                            aCtx.lineWidth = 1;
+                        }
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + ir77SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = ir77Is3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 5d7 (7 electron đầu lớp O), 6s2 (2 electron lớp P) và 4f14 (14 electron đầu lớp N)
+                        const is5d7 = sIdx === 4 && e < 7;
+                        const is6s2 = sIdx === 5;
+                        const is4f14 = sIdx === 3 && e < 14;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is5d7,
+                            is6s2,
+                            is4f14,
+                            isSelectedShell
+                        });
+                    }
+                });
+
+                // Hạt nhân Ir-193 dao động nhiệt nhẹ tại tâm
+                const vibAmp = ir77AtomPlaying ? 1.1 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(15, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(56, 189, 248, 0.50)');
+                        nGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = ir77SimTime * 0.5;
+                        const sortedNuc = ir77Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.20);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#38bdf8' : '#0284c7';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = ir77Is3D ? (1 + (item.z / maxR) * 0.20) : 1;
+                        const valenceActive = showIr77ValencePulse && (item.is5d7 || item.is6s2);
+                        const highlight = valenceActive || (showIr77ValencePulse && item.is4f14) || item.isSelectedShell;
+                        const eRad = Math.max(2.3, (valenceActive ? 4.8 : (highlight ? 3.8 : 2.9)) * scale);
+
+                        if (valenceActive) {
+                            aCtx.shadowBlur = 16;
+                            aCtx.shadowColor = item.is6s2 ? '#fbbf24' : '#38bdf8';
+                            aCtx.fillStyle = item.is6s2 ? '#fde68a' : '#bae6fd';
+                        } else if (highlight) {
+                            aCtx.shadowBlur = 10;
+                            aCtx.shadowColor = '#818cf8';
+                            aCtx.fillStyle = '#c7d2fe';
+                        } else {
+                            aCtx.shadowBlur = 5;
+                            aCtx.shadowColor = '#bae6fd';
+                            aCtx.fillStyle = '#e0f2fe';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderIr77Atom);
+            }
+            requestAnimationFrame(renderIr77Atom);
+
+
+            // =========================================================================
+            // 3. TRẠNG THÁI OXY HÓA (Ir⁰, Ir³⁺, Ir⁴⁺) & BIỂU ĐỒ PHỔ UV–Vis–NIR (200–800 nm)
+            // =========================================================================
+            const btnIrTab0 = document.getElementById('btnIrTab0');
+            const btnIrTab3 = document.getElementById('btnIrTab3');
+            const btnIrTab4 = document.getElementById('btnIrTab4');
+            const irCard0 = document.getElementById('irCard0');
+            const irCard3 = document.getElementById('irCard3');
+            const irCard4 = document.getElementById('irCard4');
+
+            const irStateSwatch = document.getElementById('irStateSwatch');
+            const irStateBadge = document.getElementById('irStateBadge');
+            const irStateTitle = document.getElementById('irStateTitle');
+            const irStateDesc = document.getElementById('irStateDesc');
+            const irStateHighlight = document.getElementById('irStateHighlight');
+            const irStateNote = document.getElementById('irStateNote');
+            const irSpecHoverReadout = document.getElementById('irSpecHoverReadout');
+            const irSpecModeTag = document.getElementById('irSpecModeTag');
+            const irCurveLegend = document.getElementById('irCurveLegend');
+            const irSpecCanvas = document.getElementById('irSpectrumCanvas');
+            const sCtx = irSpecCanvas.getContext('2d');
+
+            let activeIrTab = 'ir0'; // 'ir0' | 'ir3' | 'ir4'
+            let irHoverWl = 520;
+
+            function syncIrTabsAndCards() {
+                btnIrTab0.className = activeIrTab === 'ir0'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+
+                btnIrTab3.className = activeIrTab === 'ir3'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+
+                btnIrTab4.className = activeIrTab === 'ir4'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+
+                irCard0.className = activeIrTab === 'ir0'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-sky-400/50 transition-all space-y-1.5 cursor-pointer';
+
+                irCard3.className = activeIrTab === 'ir3'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-indigo-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-indigo-400/50 transition-all space-y-1.5 cursor-pointer';
+
+                irCard4.className = activeIrTab === 'ir4'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-amber-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/50 transition-all space-y-1.5 cursor-pointer';
+            }
+
+            function selectIrOxTab(mode) {
+                activeIrTab = mode;
+                syncIrTabsAndCards();
+                if (mode === 'ir0') {
+                    irStateSwatch.className = 'w-6 h-6 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.85)] flex-shrink-0 transition-all';
+                    irStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold';
+                    irStateBadge.textContent = 'Ir⁰ ([Xe] 4f¹⁴ 5d⁷ 6s²) • ~22,56 g/cm³';
+                    irStateTitle.textContent = 'Kim Loại Iridium Ir⁰ — Phản Xạ Cao Khả Kiến & Cận Hồng Ngoại';
+                    irStateDesc.innerHTML = 'Ở trạng thái kim loại (<strong class="text-sky-300">Ir⁰</strong>), hệ số phản xạ tương đối tăng dần từ dải tử ngoại – khả kiến sang vùng cận hồng ngoại (NIR), phản ánh mật độ electron dẫn lớn và độ bền nhiệt tới <strong class="font-mono text-amber-300">~2.446 °C</strong>.';
+                    irStateHighlight.textContent = 'Phản xạ kim loại cao vùng khả kiến – NIR • Bền ăn mòn';
+                    irStateNote.textContent = 'Bề mặt Ir⁰ giữ ổn định ánh kim sáng và khả năng chống ăn mòn vượt trội.';
+                    irSpecModeTag.textContent = 'Phổ UV–Vis–NIR Ir⁰ (200–800 nm)';
+                    irCurveLegend.textContent = '● Đường liền: Hệ số phản xạ / đáp ứng tương đối của Ir⁰';
+                    irCurveLegend.className = 'text-sky-300 font-bold';
+                } else if (mode === 'ir3') {
+                    irStateSwatch.className = 'w-6 h-6 rounded-full bg-indigo-400 shadow-[0_0_16px_rgba(129,140,248,0.85)] flex-shrink-0 transition-all';
+                    irStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold';
+                    irStateBadge.textContent = 'Ir³⁺ (5d⁶) • Hóa trị +3';
+                    irStateTitle.textContent = 'Trạng Thái Ir³⁺ (5d⁶) — Phức Bát Diện & Quang Điện Tử';
+                    irStateDesc.innerHTML = 'Ion <strong class="text-indigo-300">Ir³⁺</strong> với cấu hình <span class="font-mono text-white">5d⁶</span> trường mạnh rất bền vững; đáp ứng phổ thể hiện vùng chuyển tiếp/hấp thụ ở bước sóng ngắn (UV–lam) và nổi bật trong phức phối trí phát quang.';
+                    irStateHighlight.textContent = 'Cấu hình 5d⁶ trường mạnh • Chuyển tiếp UV–lam • Phát quang';
+                    irStateNote.textContent = 'Tách mức năng lượng d⁶ của Ir³⁺ chi phối dải hấp thụ/phát xạ đặc trưng.';
+                    irSpecModeTag.textContent = 'Phổ UV–Vis–NIR Ir³⁺ 5d⁶ (200–800 nm)';
+                    irCurveLegend.textContent = '● Đường liền: Đáp ứng phổ tương đối của hệ Ir³⁺ (5d⁶)';
+                    irCurveLegend.className = 'text-indigo-300 font-bold';
+                } else {
+                    irStateSwatch.className = 'w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.85)] flex-shrink-0 transition-all';
+                    irStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold';
+                    irStateBadge.textContent = 'Ir⁴⁺ (5d⁵) • Hóa trị +4 (IrO₂)';
+                    irStateTitle.textContent = 'Trạng Thái Ir⁴⁺ (5d⁵) — Oxit IrO₂ & Xúc Tác Điện Phân';
+                    irStateDesc.innerHTML = 'Ở trạng thái <strong class="text-amber-300">Ir⁴⁺ (5d⁵)</strong>, oxit <strong class="font-mono text-amber-300">IrO₂</strong> có độ dẫn điện tốt và hấp thụ quang học rộng trên vùng khả kiến, đồng thời giữ vai trò xúc tác chủ lực trong phản ứng thoát oxi khi điện phân nước.';
+                    irStateHighlight.textContent = 'Cấu hình 5d⁵ trong IrO₂ • Hấp thụ rộng khả kiến • Xúc tác OER';
+                    irStateNote.textContent = 'Cấu trúc d⁵ và liên kết phối trí tạo dải hấp thụ rộng qua dải khả kiến.';
+                    irSpecModeTag.textContent = 'Phổ UV–Vis–NIR Ir⁴⁺ 5d⁵ (200–800 nm)';
+                    irCurveLegend.textContent = '● Đường liền: Đáp ứng phổ tương đối của hệ Ir⁴⁺ (5d⁵ / IrO₂)';
+                    irCurveLegend.className = 'text-amber-300 font-bold';
+                }
+                drawIrSpectrumChart();
+            }
+
+            btnIrTab0.addEventListener('click', () => selectIrOxTab('ir0'));
+            btnIrTab3.addEventListener('click', () => selectIrOxTab('ir3'));
+            btnIrTab4.addEventListener('click', () => selectIrOxTab('ir4'));
+            irCard0.addEventListener('click', () => selectIrOxTab('ir0'));
+            irCard3.addEventListener('click', () => selectIrOxTab('ir3'));
+            irCard4.addEventListener('click', () => selectIrOxTab('ir4'));
+
+            function getIrSpectralBand(wl) {
+                if (wl < 380) return 'UV (Tử ngoại)';
+                if (wl < 450) return 'Tím / Chàm (Khả kiến)';
+                if (wl < 495) return 'Lam (Khả kiến)';
+                if (wl < 570) return 'Lục (Khả kiến)';
+                if (wl < 590) return 'Vàng (Khả kiến)';
+                if (wl < 620) return 'Cam (Khả kiến)';
+                if (wl <= 750) return 'Đỏ (Khả kiến)';
+                return 'NIR (Cận hồng ngoại)';
+            }
+
+            function getIrSpectralValue(wl) {
+                const tNorm = (wl - 200) / 600;
+                if (activeIrTab === 'ir0') {
+                    return Math.min(1, 0.52 + 0.42 * Math.pow(tNorm, 0.65));
+                } else if (activeIrTab === 'ir3') {
+                    const peak = Math.exp(-Math.pow((wl - 340) / 75, 2));
+                    return Math.min(1, 0.28 + 0.55 * peak + 0.12 * tNorm);
+                } else {
+                    const edge = 1 / (1 + Math.exp(-(wl - 460) / 55));
+                    return Math.min(1, 0.22 + 0.46 * edge);
+                }
+            }
+
+            function drawIrSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = irSpecCanvas.getBoundingClientRect();
+                const width = rect.width || irSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                irSpecCanvas.width = width * dpr;
+                irSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 36;
+                const padR = 16;
+                const padT = 16;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 200;
+                const maxWl = 800;
+                const spanWl = maxWl - minWl;
+
+                // Dải màu phổ 200–800 nm
+                const barGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                barGrad.addColorStop(0.00, '#4f46e5');
+                barGrad.addColorStop(0.30, '#6366f1');
+                barGrad.addColorStop(0.42, '#38bdf8');
+                barGrad.addColorStop(0.60, '#10b981');
+                barGrad.addColorStop(0.75, '#f59e0b');
+                barGrad.addColorStop(0.90, '#ef4444');
+                barGrad.addColorStop(1.00, '#7f1d1d');
+
+                sCtx.fillStyle = barGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 7);
+                sCtx.globalAlpha = 1;
+
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [200, 300, 380, 500, 620, 750, 800].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 23);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                let strokeCol = '#38bdf8';
+                let fillCol = 'rgba(56, 189, 248, 0.18)';
+                if (activeIrTab === 'ir3') {
+                    strokeCol = '#818cf8';
+                    fillCol = 'rgba(129, 140, 248, 0.18)';
+                } else if (activeIrTab === 'ir4') {
+                    strokeCol = '#fbbf24';
+                    fillCol = 'rgba(251, 191, 36, 0.18)';
+                }
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getIrSpectralValue(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getIrSpectralValue(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                const hx = padL + ((irHoverWl - minWl) / spanWl) * plotW;
+                const val = getIrSpectralValue(irHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const band = getIrSpectralBand(irHoverWl);
+                const metricName = activeIrTab === 'ir0'
+                    ? 'Hệ số phản xạ'
+                    : (activeIrTab === 'ir3' ? 'Cường độ/đáp ứng Ir³⁺' : 'Đáp ứng Ir⁴⁺');
+
+                let note = '';
+                if (activeIrTab === 'ir0') {
+                    note = 'Phản xạ electron dẫn Ir⁰ cao và tăng dần lên cận hồng ngoại';
+                } else if (activeIrTab === 'ir3') {
+                    note = irHoverWl < 430
+                        ? 'Vùng chuyển tiếp/hấp thụ đặc trưng cấu hình 5d⁶ của phức Ir³⁺'
+                        : 'Đáp ứng vùng khả kiến dài – NIR của hệ phức Ir³⁺';
+                } else {
+                    note = irHoverWl < 520
+                        ? 'Hấp thụ mạnh vùng ngắn – khả kiến của IrO₂ (Ir⁴⁺ 5d⁵)'
+                        : 'Đáp ứng tăng nhẹ về bước sóng dài hơn trên nền hấp thụ rộng';
+                }
+
+                irSpecHoverReadout.textContent =
+                    `${Math.round(irHoverWl)} nm • ${band} • ${metricName}: ${Math.round(val * 100)}% • ${note}`;
+            }
+
+            irSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = irSpecCanvas.getBoundingClientRect();
+                const padL = 36;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                irHoverWl = 200 + relX * 600;
+                drawIrSpectrumChart();
+            });
+
+            irSpecCanvas.addEventListener('mouseleave', () => {
+                irHoverWl = activeIrTab === 'ir3' ? 340 : (activeIrTab === 'ir4' ? 460 : 620);
+                drawIrSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawIrSpectrumChart);
+            drawIrSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM HAI CHẾ ĐỘ (CHẾ ĐỘ 1: CHỊU NHIỆT & CHỐNG ĂN MÒN |
+            //    CHẾ ĐỘ 2: ¹⁹²Ir & ỨNG DỤNG CÔNG NGHIỆP / Y TẾ)
+            // =========================================================================
+            const btnIrLabMode1 = document.getElementById('btnIrLabMode1');
+            const btnIrLabMode2 = document.getElementById('btnIrLabMode2');
+            const irThermalLabPanel = document.getElementById('irThermalLabPanel');
+            const irAppLabPanel = document.getElementById('irAppLabPanel');
+            const ir77LabNoteCard = document.getElementById('ir77LabNoteCard');
+            const ir77LabLeftTag = document.getElementById('ir77LabLeftTag');
+            const ir77LabRightTag = document.getElementById('ir77LabRightTag');
+
+            const irTempSlider = document.getElementById('irTempSlider');
+            const irTempValue = document.getElementById('irTempValue');
+            const irEnvSelect = document.getElementById('irEnvSelect');
+            const irThermalMarginReadout = document.getElementById('irThermalMarginReadout');
+            const irCorrosionRateReadout = document.getElementById('irCorrosionRateReadout');
+
+            const irProfileSelect = document.getElementById('irProfileSelect');
+            const irDistSlider = document.getElementById('irDistSlider');
+            const irDistValue = document.getElementById('irDistValue');
+            const irShieldSlider = document.getElementById('irShieldSlider');
+            const irShieldValue = document.getElementById('irShieldValue');
+            const irMetricPrimaryReadout = document.getElementById('irMetricPrimaryReadout');
+            const irMetricSecondaryReadout = document.getElementById('irMetricSecondaryReadout');
+
+            const ir77LabCanvas = document.getElementById('ir77LabCanvas');
+            const lCtx = ir77LabCanvas.getContext('2d');
+            const ir77LabWrapper = document.getElementById('ir77-lab-canvas-wrapper');
+
+            let currentIr77LabMode = 'thermal'; // 'thermal' | 'apps'
+            let irTempC = 1350;                  // 25 .. 2500 °C
+            let irEnvKey = 'air';                // 'air' | 'acid_marine' | 'plasma_melt'
+            let irProfileKey = 'ndt';            // 'ndt' | 'brachy' | 'spark'
+            let irDistVal = 50;                  // 10 .. 100
+            let irShieldPct = 60;                // 0 .. 100 (%)
+
+            function computeIrThermalStats() {
+                const meltC = 2446;
+                const margin = meltC - irTempC;
+                let marginStr = margin >= 0
+                    ? `+${margin.toLocaleString('vi-VN')} °C dưới điểm nóng chảy`
+                    : `${Math.abs(margin).toLocaleString('vi-VN')} °C trên điểm nóng chảy`;
+
+                let envFactor = 1.0;
+                if (irEnvKey === 'acid_marine') envFactor = 0.85;
+                else if (irEnvKey === 'plasma_melt') envFactor = 2.6;
+
+                const tNorm = Math.max(0, (irTempC - 25) / 2475);
+                const rateMmYr = (0.015 + Math.pow(tNorm, 2.3) * 1.4) * envFactor;
+
+                let rateLabel = 'Rất thấp';
+                let rateClass = 'text-emerald-300 font-bold';
+                if (irTempC >= meltC && irEnvKey === 'plasma_melt') {
+                    rateLabel = 'Nóng chảy / Xói mòn cực cao';
+                    rateClass = 'text-rose-400 font-bold';
+                } else if (rateMmYr > 0.35) {
+                    rateLabel = 'Đáng kể ở vùng nhiệt cao';
+                    rateClass = 'text-amber-300 font-bold';
+                }
+
+                return { margin, marginStr, rateMmYr, rateLabel, rateClass };
+            }
+
+            function computeIrAppStats() {
+                const distNorm = irDistVal / 100;
+                const shieldNorm = irShieldPct / 100;
+
+                if (irProfileKey === 'ndt' || irProfileKey === 'brachy') {
+                    // Suy giảm bức xạ theo khoảng cách và hệ số che chắn
+                    const invSq = 1 / Math.pow(0.25 + distNorm * 1.75, 2);
+                    const effDosePct = Math.min(100, Math.max(2, Math.round(invSq * (1 - shieldNorm * 0.85) * 42)));
+                    const safeOk = effDosePct <= 30;
+                    return {
+                        primaryText: `Cường độ/liều hiệu dụng: ~${effDosePct}% (Khoảng cách ${irDistVal}, Che chắn ${irShieldPct}%)`,
+                        secondaryText: safeOk ? 'An toàn / Trong ngưỡng kiểm soát' : 'Cần tăng khoảng cách hoặc che chắn',
+                        secondaryClass: safeOk ? 'text-emerald-300 font-bold' : 'text-rose-400 font-bold',
+                        barVal: effDosePct
+                    };
+                } else {
+                    // Bugi / Điện cực Ir: độ bền chống xói mòn tia lửa theo che chắn/hợp kim và mức tải
+                    const sparkLoad = irDistVal;
+                    const endurancePct = Math.min(99, Math.max(35, Math.round(62 + shieldNorm * 32 - (sparkLoad - 50) * 0.14)));
+                    return {
+                        primaryText: `Độ bền chống xói mòn tia lửa: ~${endurancePct}% ở mức tải ${sparkLoad}`,
+                        secondaryText: endurancePct >= 70 ? 'Ổn định cao cho đánh lửa / điện cực' : 'Tải lớn — Chú ý nhiệt cực bộ',
+                        secondaryClass: endurancePct >= 70 ? 'text-emerald-300 font-bold' : 'text-amber-300 font-bold',
+                        barVal: endurancePct
+                    };
+                }
+            }
+
+            function updateIr77LabReadouts() {
+                irTempValue.textContent = `${irTempC.toLocaleString('vi-VN')} °C`;
+                const th = computeIrThermalStats();
+                irThermalMarginReadout.textContent = th.marginStr;
+                irCorrosionRateReadout.textContent = `${th.rateLabel} (~${th.rateMmYr.toFixed(2).replace('.', ',')} mm/năm tương đương)`;
+                irCorrosionRateReadout.className = th.rateClass;
+
+                irDistValue.textContent = `${irDistVal}`;
+                irShieldValue.textContent = `${irShieldPct}%`;
+                const ap = computeIrAppStats();
+                irMetricPrimaryReadout.textContent = ap.primaryText;
+                irMetricSecondaryReadout.textContent = ap.secondaryText;
+                irMetricSecondaryReadout.className = ap.secondaryClass;
+            }
+
+            btnIrLabMode1.addEventListener('click', () => {
+                currentIr77LabMode = 'thermal';
+                btnIrLabMode1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 shadow-ir77-extreme transition-all cursor-pointer';
+                btnIrLabMode2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+                irThermalLabPanel.classList.remove('hidden');
+                irAppLabPanel.classList.add('hidden');
+                ir77LabNoteCard.innerHTML = '<strong class="text-sky-300">Chịu nhiệt &amp; chống ăn mòn:</strong> Iridium duy trì độ bền cơ học và khả năng chống ăn mòn vượt trội ở nhiệt độ cao; chỉ tiến gần ngưỡng nóng chảy khi vượt ~2.446 °C hoặc tiếp xúc plasma năng lượng rất cao.';
+                ir77LabLeftTag.textContent = 'CHẾ ĐỘ 1: CHỊU NHIỆT & CHỐNG ĂN MÒN (25–2.500 °C)';
+                ir77LabLeftTag.className = 'text-sky-300';
+                ir77LabRightTag.textContent = 'BIÊN NHIỆT ~2.446 °C & TỐC ĐỘ ĂN MÒN';
+            });
+
+            btnIrLabMode2.addEventListener('click', () => {
+                currentIr77LabMode = 'apps';
+                btnIrLabMode2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 shadow-ir77-iso transition-all cursor-pointer';
+                btnIrLabMode1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+                irAppLabPanel.classList.remove('hidden');
+                irThermalLabPanel.classList.add('hidden');
+                ir77LabNoteCard.innerHTML = '<strong class="text-amber-300">¹⁹²Ir &amp; Ứng dụng công nghiệp / y tế:</strong> Đồng vị ¹⁹²Ir được kiểm soát chặt chẽ về khoảng cách và che chắn trong NDT mối hàn và xạ trị áp sát, trong khi iridium kim loại/hợp kim chịu tia lửa tốt trong bugi và điện cực.';
+                ir77LabLeftTag.textContent = 'CHẾ ĐỘ 2: ¹⁹²Ir & ỨNG DỤNG CÔNG NGHIỆP / Y TẾ';
+                ir77LabLeftTag.className = 'text-amber-300';
+                ir77LabRightTag.textContent = 'NDT MỐI HÀN • XẠ TRỊ ¹⁹²Ir • BUGI / ĐIỆN CỰC';
+            });
+
+            irTempSlider.addEventListener('input', (e) => {
+                irTempC = parseInt(e.target.value, 10);
+                updateIr77LabReadouts();
+            });
+
+            irEnvSelect.addEventListener('change', (e) => {
+                irEnvKey = e.target.value;
+                updateIr77LabReadouts();
+            });
+
+            irProfileSelect.addEventListener('change', (e) => {
+                irProfileKey = e.target.value;
+                updateIr77LabReadouts();
+            });
+
+            irDistSlider.addEventListener('input', (e) => {
+                irDistVal = parseInt(e.target.value, 10);
+                updateIr77LabReadouts();
+            });
+
+            irShieldSlider.addEventListener('input', (e) => {
+                irShieldPct = parseInt(e.target.value, 10);
+                updateIr77LabReadouts();
+            });
+
+            function resizeIr77LabCanvas() {
+                const rect = ir77LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                ir77LabCanvas.width = rect.width * dpr;
+                ir77LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeIr77LabCanvas);
+            resizeIr77LabCanvas();
+
+            function renderIr77Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = ir77LabCanvas.width / dpr;
+                const height = ir77LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderIr77Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                const padX = 24;
+                const topY = 26;
+                const boxW = Math.max(160, width - padX * 2);
+                const boxH = Math.max(130, height - 105);
+
+                if (currentIr77LabMode === 'thermal') {
+                    const th = computeIrThermalStats();
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Thanh đo nhiệt độ so với ngưỡng nóng chảy ~2.446 °C trên thang 2.500 °C
+                    const maxScale = 2500;
+                    const innerX = padX + 20;
+                    const innerW = boxW - 40;
+
+                    const bars = [
+                        { label: `Nhiệt độ khảo sát (${irTempC.toLocaleString('vi-VN')} °C)`, val: irTempC, col: '#fbbf24' },
+                        { label: 'Điểm nóng chảy Iridium (~2.446 °C)', val: 2446, col: '#38bdf8' },
+                        { label: 'Mức ăn mòn / oxy hóa tương đối', val: Math.min(2500, th.rateMmYr * 1400), col: '#818cf8' }
+                    ];
+
+                    bars.forEach((b, idx) => {
+                        const ly = topY + 20 + idx * 35;
+                        lCtx.font = '10px "JetBrains Mono", monospace';
+                        lCtx.textAlign = 'left';
+                        lCtx.fillStyle = '#cbd5e1';
+                        lCtx.fillText(b.label, innerX, ly);
+
+                        const barY = ly + 6;
+                        lCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                        lCtx.beginPath();
+                        lCtx.roundRect(innerX, barY, innerW, 11, 5);
+                        lCtx.fill();
+
+                        const fillW = Math.min(1, b.val / maxScale) * innerW;
+                        lCtx.fillStyle = b.col;
+                        lCtx.beginPath();
+                        lCtx.roundRect(innerX, barY, fillW, 11, 5);
+                        lCtx.fill();
+                    });
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#7dd3fc';
+                    lCtx.fillText(
+                        `BIÊN NHIỆT: ${th.marginStr.toUpperCase()} • MÔI TRƯỜNG: ${irEnvKey.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 22
+                    );
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `ĂN MÒN / OXY HÓA: ${th.rateLabel.toUpperCase()} (~${th.rateMmYr.toFixed(2).replace('.', ',')} mm/năm)`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                } else {
+                    const ap = computeIrAppStats();
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Mô phỏng sóng bức xạ ¹⁹²Ir hoặc tia lửa điện cực Ir
+                    const srcX = padX + 36;
+                    const midY = topY + boxH * 0.5;
+                    const endX = padX + boxW - 36;
+
+                    lCtx.beginPath();
+                    lCtx.arc(srcX, midY, 10, 0, Math.PI * 2);
+                    lCtx.fillStyle = '#fbbf24';
+                    lCtx.fill();
+
+                    // Tấm che chắn ở giữa nếu ứng dụng bức xạ
+                    const shieldX = srcX + (endX - srcX) * (0.25 + (irDistVal / 100) * 0.5);
+                    const shieldH = Math.max(12, (boxH - 28) * (irShieldPct / 100));
+                    lCtx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+                    lCtx.strokeStyle = '#38bdf8';
+                    lCtx.lineWidth = 1.5;
+                    lCtx.fillRect(shieldX - 4, midY - shieldH / 2, 8, shieldH);
+                    lCtx.strokeRect(shieldX - 4, midY - shieldH / 2, 8, shieldH);
+
+                    const rayCount = 6;
+                    for (let r = 0; r < rayCount; r++) {
+                        const prog = ((timestamp * 0.0014 + r * 0.16) % 1);
+                        const rx = srcX + prog * (endX - srcX);
+                        const ry = midY + Math.sin(prog * Math.PI * 3 + r) * 14;
+                        lCtx.beginPath();
+                        lCtx.arc(rx, ry, 3.2, 0, Math.PI * 2);
+                        lCtx.fillStyle = rx > shieldX ? '#34d399' : '#fbbf24';
+                        lCtx.fill();
+                    }
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `${ap.primaryText.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 22
+                    );
+                    lCtx.fillStyle = '#7dd3fc';
+                    lCtx.fillText(
+                        `TRẠNG THÁI: ${ap.secondaryText.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                }
+
+                requestAnimationFrame(renderIr77Lab);
+            }
+
+            updateIr77LabReadouts();
+            requestAnimationFrame(renderIr77Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ IRIDIUM (Ir - 77)
+            // =========================================================================
+            const ir77QuizQuestions = [
+                {
+                    question: '1. Iridium (Ir, Z = 77) có cấu hình electron, khối lượng riêng và điểm nóng chảy đặc trưng nào?',
+                    options: [
+                        'Cấu hình [Xe] 4f¹⁴ 5d⁷ 6s², khối lượng riêng ~22,56 g/cm³ và điểm nóng chảy rất cao ~2.446 °C',
+                        'Cấu hình [Ne] 3s² 3p⁶, khối lượng riêng ~1,78 g/cm³ và nóng chảy ở -189 °C',
+                        'Cấu hình [Ar] 3d³ 4s², khối lượng riêng ~2,70 g/cm³ và nóng chảy ở 660 °C'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Iridium (Z = 77, ~192,22 u, Chu kỳ 6 Nhóm 9) có cấu hình [Xe] 4f¹⁴ 5d⁷ 6s², mật độ cao ~22,56 g/cm³ và nóng chảy ở ~2.446 °C.'
+                },
+                {
+                    question: '2. Ai đã phát hiện iridium vào năm 1803–1804 từ cặn nước cường thủy và tên gọi bắt nguồn từ đâu?',
+                    options: [
+                        'Smithson Tennant phát hiện từ cặn không tan trong nước cường thủy; tên từ Iris ("cầu vồng") do các muối có nhiều màu sắc',
+                        'Marie Curie phân lập từ quặng pitchblende; tên từ tiếng Latinh nghĩa là "mặt trời"',
+                        'Dmitri Mendeleev tổng hợp năm 1869; tên từ một thành phố ở Thụy Điển'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Năm 1803–1804, Smithson Tennant phát hiện iridium từ cặn nước cường thủy và đặt tên theo nữ thần cầu vồng Iris vì các hợp chất muối nhiều màu sắc.'
+                },
+                {
+                    question: '3. Đồng vị ¹⁹²Ir và hợp kim/hợp chất iridium được dùng trong những lĩnh vực nào?',
+                    options: [
+                        'Bugi đánh lửa & nồi nấu tinh thể chịu nhiệt, đồng vị ¹⁹²Ir trong NDT mối hàn & xạ trị áp sát, cùng xúc tác điện phân / quang điện tử',
+                        'Chỉ làm phân bón nông nghiệp và thuốc nhuộm vải thông thường',
+                        'Chỉ dùng làm chất làm lạnh lỏng ở nhiệt độ dưới -200 °C'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Iridium được dùng trong bugi đánh lửa và nồi nấu tinh thể chịu nhiệt, đồng vị ¹⁹²Ir trong NDT mối hàn & xạ trị áp sát, và xúc tác điện phân / quang điện tử.'
+                }
+            ];
+
+            const ir77QuizContainer = document.getElementById('ir77QuizContainer');
+            const ir77QuizScore = document.getElementById('ir77QuizScore');
+            const resetIr77QuizBtn = document.getElementById('resetIr77QuizBtn');
+            let ir77UserAnswers = [null, null, null];
+
+            function renderIr77Quiz() {
+                ir77QuizContainer.innerHTML = '';
+                let score = 0;
+                ir77UserAnswers.forEach((ans, idx) => {
+                    if (ans === ir77QuizQuestions[idx].correct) score++;
+                });
+                ir77QuizScore.textContent = `${score} / ${ir77QuizQuestions.length}`;
+
+                ir77QuizQuestions.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = ir77UserAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-sky-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            ir77UserAnswers[qIdx] = oIdx;
+                            renderIr77Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (ir77UserAnswers[qIdx] !== null) {
+                        const ok = ir77UserAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm, nhận phản hồi và xem giải thích.';
+                    }
+                    card.appendChild(fb);
+
+                    ir77QuizContainer.appendChild(card);
+                });
+            }
+
+            resetIr77QuizBtn.addEventListener('click', () => {
+                ir77UserAnswers = [null, null, null];
+                renderIr77Quiz();
+            });
+
+            renderIr77Quiz();
+        });
+    </script>
+</body>
+</html>
